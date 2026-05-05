@@ -19,6 +19,8 @@ const Hero = () => {
     setCopiedURL(false);
   };
 
+  const handleStartStream = () =>{}
+
   return (
     <div className="space-y-7">
       <h2 className="text-5xl lg:text-8xl font-bold text-center">
@@ -57,7 +59,7 @@ const Hero = () => {
           />
         </div>
 
-        <button className="btn">Start Streaming</button>
+        <button className="btn" onClick={handleStartStream}>Start Streaming</button>
       </div>
     </div>
   );

@@ -1,10 +1,18 @@
-import RootLayout from "@/layout/RootLayout";
+
+import {  useRef } from "react";
 
 const Chat = () => {
+  const containerRef = useRef();
+
+  const params = new URLSearchParams(window.location.search);
+  const roomID = params.get("roomID") || "defaut-room";
+
   return (
-    <RootLayout>
-      <h2>Chat</h2>
-    </RootLayout>
+    <>
+      <div className="bg-bg min-h-screen flex justify-center items-center">
+        <div ref={containerRef} className="text-white"></div>
+      </div>
+    </>
   );
 };
 

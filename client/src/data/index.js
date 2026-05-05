@@ -4,6 +4,10 @@ export const FRONTEND_URL = import.meta.env.VITE_FRONTEND_URL;
 import { Video, MessageCircle, Users } from "lucide-react";
 import { FaLinkedin, FaInstagram, FaYoutube, FaTwitter } from "react-icons/fa";
 
+export const ZEGOCLOUD_APP_ID = Number(import.meta.env.VITE_ZEGOCLOUD_APP_ID);
+export const ZEGOCLOUD_SERVER_SECRET = import.meta.env
+  .VITE_ZEGOCLOUD_SERVER_SECRET;
+
 export const features = [
   {
     id: 1,
