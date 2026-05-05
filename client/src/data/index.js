@@ -1,4 +1,5 @@
 export const CLERK_PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
+export const FRONTEND_URL = import.meta.env.VITE_FRONTEND_URL;
 
 import { Video, MessageCircle, Users } from "lucide-react";
 import { FaLinkedin, FaInstagram, FaYoutube, FaTwitter } from "react-icons/fa";
@@ -53,3 +54,18 @@ export const social = [
     link: "https://www.youtube.com/@codingtigertech",
   },
 ];
+
+export const randomID = () => {
+  let chars = "abcdefghijklmnopqrstuvwxyz";
+
+  function part() {
+    let newStr = "";
+
+    for (let i = 0; i < 3; i++) {
+      newStr += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return newStr;
+  }
+
+  return `${part()}-${part()}-${part()}`;
+};

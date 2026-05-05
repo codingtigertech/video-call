@@ -1,6 +1,24 @@
-import { Copy, RefreshCcw } from "lucide-react";
+import { FRONTEND_URL, randomID } from "@/data";
+import { Copy, CopyCheck, RefreshCcw } from "lucide-react";
+import { useState } from "react";
+import toast from "react-hot-toast";
 
 const Hero = () => {
+  const [code, setCode] = useState(() => randomID());
+  const [copiedURL, setCopiedURL] = useState(false);
+
+  const copyURL = () => {
+    const url = `${FRONTEND_URL}/chat?roomID=${code}`;
+    window.navigator.clipboard.writeText(url);
+    setCopiedURL(true);
+    toast.success("URL Cpoied!");
+  };
+
+  const refreshCode = () => {
+    setCode(randomID());
+    setCopiedURL(false);
+  };
+
   return (
     <div className="space-y-7">
       <h2 className="text-5xl lg:text-8xl font-bold text-center">
@@ -22,14 +40,21 @@ const Hero = () => {
               type="text"
               placeholder="Enter room ID"
               className="outline-none"
-              value={""}
+              value={code ? code : ""}
               readOnly
             />
 
-            <Copy className="cursor-pointer" />
+            {copiedURL ? (
+              <CopyCheck className="cursor-pointer text-green-600" />
+            ) : (
+              <Copy className="cursor-pointer" onClick={copyURL} />
+            )}
           </div>
 
-          <RefreshCcw className="w-6 h-6 cursor-pointer" />
+          <RefreshCcw
+            className="w-6 h-6 cursor-pointer"
+            onClick={refreshCode}
+          />
         </div>
 
         <button className="btn">Start Streaming</button>
